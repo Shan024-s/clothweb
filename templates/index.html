@@ -1,1 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothing Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .product-card { transition: transform 0.2s; margin-bottom: 20px; }
+        .product-card:hover { transform: scale(1.05); }
+        .product-img { height: 250px; object-fit: cover; }
+    </style>
+</head>
+<body class="bg-light">
 
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand mb-0 h1" href="/">My Clothing Shop</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        {% for item in clothes %}
+        <div class="col-md-4">
+            <div class="card product-card shadow-sm">
+                <img src="{{ item['image'] }}" class="card-img-top product-img" alt="{{ item['name'] }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ item['name'] }}</h5> <p class="card-text text-muted">Size: {{ item['size'] }} | Color: {{ item['color'] }}</p> <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary">{{ "{:,.2f}".format(item['price']) }} บาท</span> <small class="text-secondary">Stock: {{ item['stock'] }}</small> </div>
+
+                    <a href="{{ url_for('product_detail', id=item['id']) }}" class="btn btn-primary w-100 mt-3">ดูรายละเอียด & สั่งซื้อ</a>
+                    
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
